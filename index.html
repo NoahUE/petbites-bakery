@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Bites Bakery - Comunidad & Catálogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #FDD4B1; margin: 0; overflow-x: hidden; }
+        .modal-custom { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: white; border-radius: 30px; padding: 20px; max-height: 90vh; overflow-y: auto; width: 100%; max-width: 450px; position: relative; }
+        .mostrar { display: flex !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .card-menu { background: white; border-radius: 25px; padding: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #FFF1E0; cursor: pointer; transition: transform 0.2s; }
+        .card-menu:active { transform: scale(0.95); }
+        .huellita { position: fixed; width: 20px; height: 20px; pointer-events: none; z-index: 10000; opacity: 0.6; animation: desvanecer 1s forwards; font-size: 15px; }
+        @keyframes desvanecer { from { transform: scale(1); opacity: 0.6; } to { transform: scale(0.5); opacity: 0; } }
+        .foto-cliente { width: 75px; height: 75px; border-radius: 50%; border: 3px solid white; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1); cursor: zoom-in; }
+    </style>
+</head>
+<body class="min-h-screen pb-10">
+
+    <!-- REPRODUCTOR MÚSICA -->
+    <audio id="musica-pet" loop preload="auto">
+        <source src="https://www.chosic.com" type="audio/mpeg">
+    </audio>
+    <button onclick="controlMusica()" id="btn-musica" class="fixed top-4 left-4 z-[10001] bg-white border-2 border-[#C07644] rounded-full w-10 h-10 flex items-center justify-center shadow-lg">🔇</button>
+
+    <!-- HEADER -->
+    <header class="text-center py-6 bg-white shadow-md border-b-4 border-[#C07644] mb-6 rounded-b-[40px]">
+        <img src="https://i.ibb.co/zhn6xw1K/logo.jpg" alt="Logo" class="mx-auto w-20 h-20 rounded-full border-2 border-[#C07644] object-contain mb-2">
+        <h1 class="text-xl font-bold text-[#C07644]">Pet Bites Bakery 🐾</h1>
+    </header>
+
+    <!-- 1. PELUDITOS FELICES -->
+    <div class="px-6 mb-8 text-center">
+        <h3 class="text-[#C07644] font-bold text-[10px] mb-3 italic">🐾 Nuestra Manada Feliz (Toca para ampliar)</h3>
+        <div class="flex overflow-x-auto gap-4 pb-2 no-scrollbar items-center">
+            <img src="https://i.ibb.co/FbCT70TL/IMG-20260326-192339.jpg" class="foto-cliente" onclick="ampliarFoto(this.src)">
+            <img src="https://i.ibb.co/XrhSzjRg/IMG-20260326-192255.jpg" class="foto-cliente" onclick="ampliarFoto(this.src)">
+            <img src="https://i.ibb.co/Psf6tcdF/IMG-20260326-192356.jpg" class="foto-cliente" onclick="ampliarFoto(this.src)">
+            <img src="https://i.ibb.co/Kpbds4WZ/IMG-20260326-192307.jpg" class="foto-cliente" onclick="ampliarFoto(this.src)">
+            <img src="https://i.ibb.co/32H64b5/IMG-20260326-192408.jpg" class="foto-cliente" onclick="ampliarFoto(this.src)">
+            <div onclick="window.open('https://wa.me/573204554105')" 
+                 class="w-[75px] h-[75px] rounded-full bg-white border-2 border-dashed border-[#C07644] flex items-center justify-center text-[#C07644] text-[8px] font-bold text-center p-2 cursor-pointer transition active:scale-90">
+                ¡Sube tu foto! +
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CATEGORÍAS -->
+    <div class="px-4 flex flex-col gap-3 mb-8">
+        <div class="card-menu" onclick="abrirGaleria('🎂 Tortas', 'Ingredientes naturales y frescos.', ['https://i.ibb.co/GmN5Sx2/IMG-20260326-WA0025.jpg'])">
+            <span class="text-2xl">🎂</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Tortas de Cumple</h3><p class="text-[9px] text-gray-500">Ver diseños 📸</p></div>
+        </div>
+        <div class="card-menu" onclick="abrirGaleria('🧁 Cupcakes', 'Frosting natural para consentirlos.', ['https://i.ibb.co/MyKt8gRL/IMG-20260326-WA0023.jpg'])">
+            <span class="text-2xl">🧁</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Cupcakes Saludables</h3><p class="text-[9px] text-gray-500">Ver más 📸</p></div>
+        </div>
+        <div class="card-menu" onclick="abrirGaleria('🍪 Galletas', 'Proteína real de Pollo o Carne.', ['https://i.ibb.co/DPYxBjk9/IMG-20260326-WA0026.jpg'])">
+            <span class="text-2xl">🍪</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Galletas (80g)</h3><p class="text-[9px] text-gray-500">Sabores 📸</p></div>
+        </div>
+        <div class="card-menu" onclick="abrirGaleria('🍦 Helados', 'Fruta real y nutritiva.', ['https://i.ibb.co/Kp50Ddww/IMG-20260326-WA0027.jpg'])">
+            <span class="text-2xl">🍦</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Helados Artesanales</h3><p class="text-[9px] text-gray-500">¡Qué delicia! 📸</p></div>
+        </div>
+        <div class="card-menu" onclick="abrirGaleria('🍕 Pizzas', 'Masa apta y sabores deliciosos.', ['https://i.ibb.co/pj8DBCZB/IMG-20260326-WA0024.jpg'])">
+            <span class="text-2xl">🍕</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Pizzas Mascoteras</h3><p class="text-[9px] text-gray-500">Nuevas! 📸</p></div>
+        </div>
+        <div class="card-menu" onclick="abrirGaleria('🥟 Empanadas', 'Horneadas y nutritivas.', ['https://i.ibb.co/SDNLvWQX/IMG-20260326-WA0033.jpg'])">
+            <span class="text-2xl">🥟</span><div class="text-left"><h3 class="font-bold text-[#C07644] text-xs">Empanadas Especiales</h3><p class="text-[9px] text-gray-500">Ver rellenos 📸</p></div>
+        </div>
+    </div>
+
+    <!-- 3. RESEÑAS -->
+    <div class="px-6 mb-8 text-center">
+        <h3 class="text-[#C07644] font-bold text-xs mb-3 italic">Amigos Felices 🐶🐱</h3>
+        <div id="lista-reseñas" class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+            <div class="min-w-[220px] bg-white p-4 rounded-3xl shadow-sm border-l-4 border-[#C07644] text-left">
+                <div class="flex text-yellow-400 text-[10px] mb-1">★★★★★</div>
+                <p class="text-[10px] text-gray-700 italic">"¡La mejor repostería! A mi peludo le encanta."</p>
+                <p class="text-[9px] font-bold text-[#C07644] mt-2">- Toby 🐾</p>
+            </div>
+        </div>
+        <button onclick="abrirReseña()" class="text-[#C07644] font-bold text-[10px] underline mt-2">✨ Escribir reseña</button>
+    </div>
+
+    <!-- 4. BOTÓN PEDIDO -->
+    <div class="px-8 mb-10 text-center">
+        <button onclick="abrirPedido()" class="w-full bg-[#C07644] text-white py-4 rounded-full font-bold shadow-lg text-lg animate-bounce">✨ ARMA TU PEDIDO AQUÍ</button>
+    </div>
+
+    <!-- 5. CONTACTO -->
+    <footer class="text-center px-4 flex justify-center gap-2 mb-10">
+        <a href="https://www.instagram.com/petbites_bakery?igsh=MWpobHVydXFwd2ZsNA==" target="_blank" class="text-[#C07644] font-bold text-[9px] border border-[#C07644] px-4 py-2 rounded-full bg-white">📸 Instagram</a>
+        <a href="https://wa.me/573204554105" target="_blank" class="text-[#25D366] font-bold text-[9px] border border-[#25D366] px-4 py-2 rounded-full bg-white">💬 WhatsApp</a>
+        <a href="mailto:contactopetbites@gmail.com" class="text-[#EA4335] font-bold text-[9px] border border-[#EA4335] px-4 py-2 rounded-full bg-white">✉️ Gmail</a>
+    </footer>
+
+    <!-- MODAL PEDIDO -->
+    <div id="modal-pedido" class="modal-custom">
+        <div class="modal-content">
+            <button onclick="cerrarPedido()" class="absolute right-5 top-3 text-3xl text-[#C07644]">×</button>
+            <h3 class="text-[#C07644] font-bold text-xl mb-4 italic text-center">🐾 Tu Pedido</h3>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button onclick="seleccionarCat('Torta', 35000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🎂 Torta</button>
+                <button onclick="seleccionarCat('Cupcakes', 25000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🧁 Cupcakes</button>
+                <button onclick="seleccionarCat('Galletas', 12000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🍪 Galletas</button>
+                <button onclick="seleccionarCat('Helado', 8000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🍦 Helado</button>
+                <button onclick="seleccionarCat('Pizza', 18000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🍕 Pizza</button>
+                <button onclick="seleccionarCat('Empanada', 6000)" class="border border-[#FDD4B1] p-2 rounded-xl text-[10px] font-bold hover:bg-[#FDD4B1]">🥟 Empanada</button>
+            </div>
+            <p class="text-[10px] font-bold mb-1">Sabor:</p>
+            <select id="sabor-select" onchange="actualizarPantalla()" class="w-full p-2 rounded-xl border border-[#FDD4B1] text-xs mb-4 bg-white text-[#C07644] font-bold"></select>
+            <p class="text-[10px] font-bold mb-1">Extra/Deco:</p>
+            <select id="extra-select" onchange="actualizarPantalla()" class="w-full p-2 rounded-xl border border-[#FDD4B1] text-xs mb-4 bg-white text-[#C07644] font-bold"></select>
+            <div class="bg-[#FFF1E0] p-4 rounded-2xl mb-4 text-center">
+                <p id="resumen-texto" class="text-[10px] font-bold italic mb-1">Selecciona un producto...</p>
+                <p class="text-lg font-black text-[#C07644]">Total: <span id="precio-total">$0</span></p>
+                <p id="nota-gratis" class="hidden text-[8px] text-green-600 mt-1 italic">✨ Acompañamiento natural sin costo extra.</p>
+            </div>
+            <button onclick="enviarPedidoFinal()" class="w-full bg-[#25D366] text-white py-3 rounded-full font-bold text-sm">✅ Enviar a WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- MODAL FOTOS -->
+    <div id="modal-fotos" class="modal-custom">
+        <div class="modal-content">
+            <button onclick="cerrarFotos()" class="absolute right-5 top-3 text-3xl text-[#C07644] font-bold">×</button>
+            <h3 id="foto-titulo" class="font-bold text-[#C07644] text-xl mb-2 text-center"></h3>
+            <div id="foto-contenedor" class="grid grid-cols-1 gap-3"></div>
+        </div>
+    </div>
+
+    <div id="modal-reseña" class="modal-custom">
+        <div class="modal-content text-center"><button onclick="cerrarReseña()" class="absolute right-5 top-3 text-3xl text-[#C07644]">×</button>
+            <h3 class="text-[#C07644] font-bold text-lg mb-4 italic">🐾 Déjanos un mensaje</h3>
+            <input id="res-nombre" type="text" placeholder="Nombre y mascota" class="w-full p-3 rounded-xl border border-[#FDD4B1] text-xs mb-3 outline-none">
+            <textarea id="res-comentario" placeholder="¿Qué tal el premio?" class="w-full p-3 rounded-xl border border-[#FDD4B1] text-xs mb-4 outline-none h-20"></textarea>
+            <button onclick="publicarReseña()" class="w-full bg-[#C07644] text-white py-3 rounded-full font-bold text-xs shadow-md">Publicar</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('musica-pet');
+        const btnMusica = document.getElementById('btn-musica');
+        const menuData = {
+            "Torta": { p: 35000, s: ["🍗 Pollo + Zanahoria", "🥩 Carne + Manzana", "🦴 Hígado Puro", "🌈 Mixta", "🥕 Manzana + Zanahoria"], e: ["✨ Frosting", "🍦 Yogurt Natural", "🍪 Galletas Decorativas"] },
+            "Cupcakes": { p: 25000, s: ["🍗 Pollo + Zanahoria", "🥩 Carne + Manzana", "🦴 Hígado Puro", "🌈 Mixta"], e: ["✨ Frosting", "🍦 Yogurt Natural", "🍪 Galletas Decorativas"] },
+            "Galletas": { p: 12000, s: ["🍗 Pollo", "🥩 Carne de Res", "🦴 Hígado", "🍏 Veggie Mix"], e: ["🥕 Zanahoria (Gratis)", "🥦 Brócoli (Gratis)", "🟣 Remolacha (Gratis)", "🥬 Espinaca (Gratis)", "🌾 Avena (Gratis)"] },
+            "Helado": { p: 8000, s: ["🍓 Fresa+Yogurt", "🍌 Banano+Yogurt", "🦴 Hígado", "🥩 Carne", "🍗 Pollo"], e: ["🍨 Porción Estándar"] },
+            "Pizza": { p: 18000, s: ["🍗 Pollo y Queso", "🥩 Carne y Veggies", "🦴 Hígado Especial"], e: ["🍕 Porción Completa"] },
+            "Empanada": { p: 6000, s: ["🍗 Pollo", "🥩 Carne", "🌈 Mixta"], e: ["🌾 Masa de Avena Saludable"] }
+        };
+
+        let catSel = ""; let precioB = 0;
+
+        /* Música al primer clic */
+        document.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                audio.volume = 0.3;
+                btnMusica.innerHTML = "🔊";
+            }
+        }, { once: true });
+
+        function controlMusica() {
+            if (audio.paused) {
+                audio.play();
+                btnMusica.innerHTML = "🔊";
+            } else {
+                audio.pause();
+                btnMusica.innerHTML = "🔇";
+            }
+        }
+
+        /* Huellitas */
+        document.addEventListener('touchstart', (e) => crearHuella(e.touches[0].pageX, e.touches[0].pageY));
+        document.addEventListener('mousedown', (e) => crearHuella(e.pageX, e.pageY));
+        function crearHuella(x, y) {
+            const h = document.createElement('div'); h.className = 'huellita'; h.innerHTML = '🐾';
+            h.style.left = `${x}px`; h.style.top = `${y}px`; document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1000);
+        }
+
+        /* Lógica del Pedido */
+        function seleccionarCat(cat, p) {
+            catSel = cat; precioB = p;
+            const sab = document.getElementById('sabor-select');
+            const ext = document.getElementById('extra-select');
+            sab.innerHTML = menuData[cat].s.map(i => `<option value="${i}">${i}</option>`).join('');
+            ext.innerHTML = menuData[cat].e.map(i => `<option value="${i}">${i}</option>`).join('');
+            document.getElementById('nota-gratis').style.display = (cat === 'Galletas') ? 'block' : 'none';
+            actualizarPantalla();
+        }
+
+        function actualizarPantalla() {
+            if(!catSel) return;
+            const s = document.getElementById('sabor-select').value;
+            const e = document.getElementById('extra-select').value;
+            document.getElementById('resumen-texto').innerText = `${catSel} de ${s} (${e})`;
+            document.getElementById('precio-total').innerText = `$${precioB.toLocaleString()}`;
+        }
+
+        
+        function enviarPedidoFinal() {
+    if(!catSel) { 
+        // Mejor UX: Muestra modal en lugar de alert
+        document.getElementById('error-modal').style.display = 'flex';
+        return; 
+    }
+    
+    const s = document.getElementById('sabor-select').value;
+    const e = document.getElementById('extra-select').value;
+    const nombre = document.getElementById('nombre-cliente')?.value || 'Cliente';
+    
+    const mensaje = [
+        '¡Hola Pet Bites Bakery! 🐾',
+        '',
+        `👋 Hola, soy ${nombre}`,
+        'Quiero un pedido personalizado:',
+        `✅ Producto: ${catSel}`,
+        `🥩 Sabor: ${s}`,
+        `🥕 Extra: ${e}`,
+        `💰 Total: $${precioB.toLocaleString()}`,
+        '',
+        '🐶 ¡Gracias! 🐱'
+    ].join('%0A');
+    
+    const url = `https://wa.me/573204554105?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+    
+    // 🎉 Resetea formulario después de enviar
+    resetFormulario();
+}
+
+        /* Modales */
+        function abrirPedido() { document.getElementById('modal-pedido').classList.add('mostrar'); }
+        function cerrarPedido() { document.getElementById('modal-pedido').classList.remove('mostrar'); }
+        function abrirGaleria(t, d, f) {
+            document.getElementById('foto-titulo').innerText = t;
+            document.getElementById('foto-contenedor').innerHTML = f.map(l => `<img src="${l}" class="w-full rounded-2xl mb-2" onerror="this.style.display='none'">`).join('');
+            document.getElementById('modal-fotos').classList.add('mostrar');
+        }
+        function ampliarFoto(src) { abrirGaleria("🐾 Peludito Feliz", "", [src]); }
+        function cerrarFotos() { document.getElementById('modal-fotos').classList.remove('mostrar'); }
+        function abrirReseña() { document.getElementById('modal-reseña').classList.add('mostrar'); }
+        function cerrarReseña() { document.getElementById('modal-reseña').classList.remove('mostrar'); }
+        function publicarReseña() {
+            const n = document.getElementById('res-nombre').value; const c = document.getElementById('res-comentario').value;
+            if(!n || !c) return;
+            document.getElementById('lista-reseñas').innerHTML += `<div class="min-w-[220px] bg-white p-4 rounded-3xl shadow-sm border-l-4 border-[#C07644] text-left"><div class="flex text-yellow-400 text-[10px] mb-1">★★★★★</div><p class="text-[10px] text-gray-700 italic">"${c}"</p><p class="text-[9px] font-bold text-[#C07644] mt-2">- ${n} 🐾</p></div>`;
+            cerrarReseña();
+        }
+    </script>
+</body>
+</html>
